@@ -1,0 +1,62 @@
+name: Feature request
+description: An idea for something new or better
+title: "Feature: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Your name
+      description: Or the name you want to be called. Everybody can read it.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - WordPress
+        - WordPress Multisite
+        - Laravel
+        - InEngine
+        - Plain PHP
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve
+      description: What are you trying to do, and what is in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like
+    validations:
+      required: true
+  - type: textarea
+    id: other
+    attributes:
+      label: What you do today, or other ways to solve it
+    validations:
+      required: false
+  - type: dropdown
+    id: help
+    attributes:
+      label: Would you like to build it yourself
+      options:
+        - "No"
+        - "Yes, with a pull request"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send it
+      options:
+        - label: I found no issue about this idea.
+          required: true
+        - label: I follow the [code of conduct](https://github.com/Siteinel/.github/blob/main/CODE_OF_CONDUCT.md).
+          required: true

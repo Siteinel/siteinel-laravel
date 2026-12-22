@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem, or a way past the protection
+    url: https://github.com/Siteinel/siteinel-laravel/security/advisories/new
+    about: Please report it privately, not in an issue.
+  - name: Help with your site or account
+    url: https://github.com/Siteinel/.github/blob/main/SUPPORT.md
+    about: Write to help@siteinel.app.

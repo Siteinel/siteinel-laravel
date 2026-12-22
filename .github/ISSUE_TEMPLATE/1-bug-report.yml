@@ -1,0 +1,77 @@
+name: Bug report
+description: Something does not work as it should
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everybody can read this. **Found a way past the protection?** Please [report it privately](https://github.com/Siteinel/siteinel-laravel/security/advisories/new) instead.
+  - type: input
+    id: name
+    attributes:
+      label: Your name
+      description: Or the name you want to be called. Everybody can read it.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Siteinel version
+      placeholder: "0.1.0-beta.4"
+    validations:
+      required: true
+  - type: input
+    id: framework
+    attributes:
+      label: Laravel or InEngine version
+      placeholder: "Laravel 13, or none"
+    validations:
+      required: true
+  - type: input
+    id: php
+    attributes:
+      label: PHP version
+      placeholder: "8.5"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it
+      placeholder: |
+        1. Open …
+        2. Select …
+        3. See …
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Error messages and screenshots
+      description: Remove IP addresses of visitors, keys and setup codes first.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send it
+      options:
+        - label: I use the newest version and found no issue about this.
+          required: true
+        - label: I removed IP addresses of visitors, keys and setup codes.
+          required: true
+        - label: I follow the [code of conduct](https://github.com/Siteinel/.github/blob/main/CODE_OF_CONDUCT.md).
+          required: true
