@@ -1,0 +1,71 @@
+name: Tests
+
+on:
+  push:
+    branches:
+      - dev
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        php: [8.5]
+        laravel: ['12.*', '13.*']
+        stability: [prefer-lowest, prefer-stable]
+
+    name: P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ matrix.stability }} - ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: dom, curl, libxml, mbstring, zip, pdo, sqlite, pdo_sqlite, sodium, bcmath, intl, gd, fileinfo
+          coverage: none
+
+      - name: Install dependencies
+        run: composer update --${{ matrix.stability }} --no-interaction --no-progress --with "laravel/framework:${{ matrix.laravel }}"
+        env:
+          COMPOSER_AUTH: ${{ secrets.SITEINEL_COMPOSER_AUTH || '{}' }}
+
+      - name: Pest
+        run: vendor/bin/pest --ci
+
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    name: Pint, PHPStan
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: 8.5
+          coverage: none
+
+      - name: Install dependencies
+        run: composer update --no-interaction --no-progress
+        env:
+          COMPOSER_AUTH: ${{ secrets.SITEINEL_COMPOSER_AUTH || '{}' }}
+
+      - name: Pint
+        run: vendor/bin/pint --test
+
+      - name: PHPStan
+        run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
